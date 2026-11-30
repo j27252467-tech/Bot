@@ -8,7 +8,7 @@
   "server": {
     "ip": "15.235.165.77",
     "port": 21172,
-    "version": "1.21.11",
+    "version": false,
     "try-creative": false
   },
   "position": {
@@ -27,10 +27,14 @@
       "sneak": true
     },
     "chat-messages": {
-      "enabled": true,
-      "repeat": false,
+      "enabled": false,
+      "repeat": true,
       "repeat-delay": 120,
-      "messages": []
+      "messages": [
+        "I'm a regular player",
+        "Subscribe to SoloPlayz!",
+        "Want Cheap Premium MC Server? https://discord.gg/VRMUnDkf95"
+      ]
     },
     "chat-log": true,
     "auto-reconnect": true,
