@@ -1027,8 +1027,7 @@ app.post("/command", express.json(), (req, res) => {
       "  <text>         - Send plain chat (no slash needed)",
     ];
     lines.forEach((l) => addLog(`[Console] ${l}`));
-    return res.json({ success: true, msg: lines.join("
-") });
+    return res.json({ success: true, msg: lines.join("\n") });
   }
 
   if (cmd === "/pos" || cmd === "/coords") {
@@ -1227,7 +1226,7 @@ function createBot() {
       checkTimeoutInterval: 600000,
     });
 
-    // FIX: Send tick_end after movement/look/flying packets for 1.21.11 / Paper 26.3 compatibility
+    // FIX: Send tick_end after movement/look/flying/move packets for 1.21.11 / Paper 26.3 compatibility
     if (bot._client && typeof bot._client.write === "function") {
       const origWrite = bot._client.write.bind(bot._client);
       bot._client.write = (name, params) => {
@@ -1236,9 +1235,15 @@ function createBot() {
           name === "position" ||
           name === "position_look" ||
           name === "look" ||
-          name === "flying"
+          name === "flying" ||
+          name.includes("position") ||
+          name.includes("look") ||
+          name.includes("flying") ||
+          name.includes("move")
         ) {
-          origWrite("tick_end", {});
+          try {
+            origWrite("tick_end", {});
+          } catch (_) {}
         }
       };
     }
